@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+
+        <service id="ProductBundle\Subscriber\MySubscriber">
+            <argument type="service" id="product_bundle.repository"/>
+            <argument type="service" id="product_bundle_assigned_products.repository"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="ProductBundle\Core\Content\Bundle\BundleDefinition">
+            <tag name="shopware.entity.definition" entity="product_bundle" />
+        </service>
+
+        <service id="ProductBundle\Core\Content\BundleProduct\BundleProductDefinition">
+            <tag name="shopware.entity.definition" entity="product_bundle_assigned_products" />
+        </service>
+
+        <service id="ProductBundle\Core\Content\BundleTranslation\BundleTranslationDefinition">
+            <tag name="shopware.entity.definition" entity="product_bundle_translation" />
+        </service>
+
+    </services>
+</container>

@@ -1,0 +1,23 @@
+{
+  "base": "/bundles/product/administration/",
+  "entryPoints": {
+    "product-bundle": {
+      "css": [],
+      "dynamic": [],
+      "js": [
+        "/bundles/product/administration/assets/product-bundle-CzeZiVSz.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

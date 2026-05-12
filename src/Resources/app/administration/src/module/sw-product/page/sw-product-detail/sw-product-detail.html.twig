@@ -1,0 +1,11 @@
+{% block sw_product_detail_content_tabs_reviews %}
+    {% parent %}
+
+    <sw-tabs-item
+        v-if="productId"
+        class="sw-product-detail__tab-bundle"
+        :route="{ name: 'sw.product.detail.bundle', params: { id: productId } }"
+        title="Bundle">
+        Bundle
+    </sw-tabs-item>
+{% endblock %}

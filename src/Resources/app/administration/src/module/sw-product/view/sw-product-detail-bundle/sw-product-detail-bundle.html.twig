@@ -1,0 +1,74 @@
+<div class="sw-product-detail-bundle-content">
+    
+    <!-- CARD 1: CREATE -->
+    <sw-card title="Create New Bundle" :isLoading="isLoading">
+        <div style="display: flex; align-items: flex-end; gap: 16px;">
+            <sw-text-field 
+                style="margin-bottom: 0; flex-grow: 1;"
+                label="Bundle Title" 
+                placeholder="E.g. Summer Pack" 
+                v-model:value="newBundleName">
+            </sw-text-field>
+            
+            <sw-button 
+                variant="primary" 
+                @click="createBundle" 
+                :disabled="!newBundleName">
+                Create
+            </sw-button>
+        </div>
+    </sw-card>
+
+    <!-- CARD 2: PRODUCT BUNDLES -->
+    <sw-card title="Product Bundles" style="margin-top: 20px" :isLoading="isLoading">
+        <sw-data-grid 
+            v-if="bundles && bundles.length" 
+            :dataSource="bundles" 
+            :columns="bundleColumns" 
+            :showSelection="false" 
+            :showActions="false"> <!-- Stop the column -->
+            
+            <!-- Put the points in action -->
+            <template #column-actions="{ item }">
+                <sw-context-button>
+                    <sw-context-menu-item variant="danger" @click="deleteBundle(item)">Delete</sw-context-menu-item>
+                    <sw-context-menu-item @click="openAssignModal(item)">Assign Product</sw-context-menu-item>
+                    <sw-context-menu-item @click="viewBundle(item)">View Details</sw-context-menu-item>
+                </sw-context-button>
+            </template>
+        </sw-data-grid>
+        <p v-else style="text-align: center; color: #999; padding: 20px">No bundles found for this product.</p>
+    </sw-card>
+
+    <!-- CARD 3: BUNDLE DETAILS -->
+    <sw-card v-if="selectedBundle" :title="'Details for: ' + selectedBundle.name" style="margin-top: 20px" :isLoading="isLoading">
+        <sw-data-grid 
+            :dataSource="selectedBundle.bundleProducts" 
+            :columns="assignedColumns" 
+            :showSelection="false" 
+            :showActions="false"> 
+            
+            <template #column-product.name="{ item }">
+                {{ item.product?.translated?.name || 'Loading...' }}
+            </template>
+
+            <!-- Table 2 Actions -->
+            <template #column-actions="{ item }">
+                <sw-context-button>
+                    <sw-context-menu-item variant="danger" @click="removeProduct(item)">Remove Product</sw-context-menu-item>
+                </sw-context-button>
+            </template>
+        </sw-data-grid>
+    </sw-card>
+
+    <!-- MODAL (the same) -->
+    <sw-modal v-if="showAssignModal" title="Assign Product to Bundle" @modal-close="showAssignModal = false">
+        <sw-entity-single-select entity="product" label="Select Product" v-model:value="modalProductId"></sw-entity-single-select>
+        <sw-number-field style="margin-top: 15px" label="Quantity" v-model:value="modalQuantity" :min="1"></sw-number-field>
+        <template #modal-footer>
+            <sw-button size="small" @click="showAssignModal = false">Cancel</sw-button>
+            <sw-button variant="primary" size="small" @click="assignProduct">Assign</sw-button>
+        </template>
+    </sw-modal>
+
+</div>

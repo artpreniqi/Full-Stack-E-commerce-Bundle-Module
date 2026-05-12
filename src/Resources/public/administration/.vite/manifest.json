@@ -1,0 +1,8 @@
+{
+  "main.js": {
+    "file": "assets/product-bundle-CzeZiVSz.js",
+    "name": "product-bundle",
+    "src": "main.js",
+    "isEntry": true
+  }
+}
